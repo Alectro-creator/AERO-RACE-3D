@@ -1,0 +1,7 @@
+// Diagnóstico determinista de proximidad de la nube de partículas de la meta.
+export const R=3;
+export function particleCloud(){const p=new Float64Array(700*3);const phase=.75;for(let i=0;i<2;i++)for(let j=0;j<350;j++){const a=j*2.399963,u=1-2*(j+.5)/350,r=Math.sqrt(1-u*u),v=12+((j*71)%50),k=(i*350+j)*3;p[k]=(i?15:-15)+Math.cos(a)*r*v*phase;p[k+1]=120+u*v*phase-.5*9.81*phase*phase;p[k+2]=-1800+Math.sin(a)*r*v*phase;}return p;}
+function near(p,i,j){const a=i*3,b=j*3,x=p[a]-p[b],y=p[a+1]-p[b+1],z=p[a+2]-p[b+2];return x*x+y*y+z*z<=R*R;}
+export function brute(p){const n=p.length/3,pairs=[];let checks=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){checks++;if(near(p,i,j))pairs.push(i*n+j);}return {checks,pairs};}
+export function spatial(p,start=0,end=p.length/3){const n=p.length/3,grid=new Map(),coords=[],pairs=[];let checks=0;const key=(x,y,z)=>`${x},${y},${z}`;for(let i=0;i<n;i++){const a=i*3,c=[Math.floor(p[a]/R),Math.floor(p[a+1]/R),Math.floor(p[a+2]/R)];coords.push(c);const k=key(...c);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(i);}for(let i=start;i<end;i++){const [x,y,z]=coords[i];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(let dz=-1;dz<=1;dz++)for(const j of grid.get(key(x+dx,y+dy,z+dz))||[]){if(j<=i)continue;checks++;if(near(p,i,j))pairs.push(i*n+j);}}pairs.sort((a,b)=>a-b);return {checks,pairs};}
+export const equalPairs=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);

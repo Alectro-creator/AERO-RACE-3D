@@ -1,0 +1,72 @@
+AERO RACE 3D · VERSIÓN 07 · Semana 15
+
+1. Abrir esta carpeta en Visual Studio Code y ejecutar index.html con Live Server.
+   Requiere Internet para Three.js y los módulos de Draco (carga bajo demanda).
+2. Se conserva la carrera original, cuatro cámaras y acrobacias visuales. La física
+   simula el movimiento longitudinal a altura constante (no un modelo integral de vuelo).
+3. El archivo evidencia_v03.json es el resultado real entregado por el estudiante;
+   verified.mjs incorpora los resultados para mostrar la comparación sin repetir pruebas.
+   V03: 989 × 617 píxeles de canvas y pixelRatio 1 en ambas mediciones. V02 tenía otra
+   resolución; es antecedente, no la referencia directa de la comparación.
+   Fuerza bruta 1.5 ms, hash 3.1 ms, dos Workers 35.1 ms. No se afirma aceleración
+   temporal del hash ni Workers para esta carga. La reducción de draw calls y del
+   tiempo CPU medido sí es real. El CPU medido no representa tiempo GPU completo.
+4. Criterio 7: pulsa Comprimir terreno y verificar. Se exporta el terreno procedural
+   a GLB sin compresión y a DRC con el codificador de Draco; se decodifica el DRC y
+   comprueba el número de triángulos y los atributos. Son contenedores distintos,
+   por lo que el porcentaje es una comparación de tamaños de archivo, no únicamente
+   del flujo binario de geometría. Guardar ambos archivos con los botones y captura
+   de la tabla; Usar terreno Draco permite cargar la geometría decodificada.
+   No se incluyen pesos ficticios. La compresión no reduce necesariamente triángulos.
+5. Criterio 8: sin visor, pulsa Activar emulador integrado y después Entrar en VR.
+   Se usa IWER 2.1.0, runtime WebXR de Meta, importado desde CDN bajo demanda.
+   No se requiere extensión ni npm; sí Internet. La sesión solicita immersive-vr.
+   En el modo emulado, usa los controles superpuestos para iniciar la carrera,
+   mirar con flechas, centrar o salir (Escape). La evidencia muestra las vistas
+   y fotogramas que tienen una pose XR válida. No se simula una aprobación.
+   El presupuesto de 90 Hz es 11.11 ms para las dos vistas; no se afirma 90 FPS.
+   Fuente: https://meta-quest.github.io/immersive-web-emulation-runtime/getting-started.html
+6. Criterio 6: recarga página sin pruebas activas. F12 > Lighthouse > Navigation >
+   Desktop > Performance > Analyze page load. Guarda el informe o captura de LCP y CLS.
+   F12 > Performance (Rendimiento) > métricas en vivo: interactúa con los botones
+   de carrera y cámara. Guarda captura de INP local. TBT no equivale a INP.
+   Metas: LCP <= 2.5 s, INP <= 200 ms y CLS <= 0.1. No son datos de campo.
+7. Publicación HTTPS opcional (+1). No es requisito para ejecutar en localhost.
+
+Versión 05: mantiene los resultados V03 y la compresión V04. Cambios limitados a XR.
+Se ha revisado estáticamente; la emulación requiere una prueba en el navegador,
+porque en el entorno de desarrollo no hay acceso al CDN. Las métricas Lighthouse
+de V04 son antecedentes, no mediciones de V05.
+
+
+VERSIÓN 06 · Mejoras de interacción
+- Audio original generado mediante Web Audio: motor que cambia con la velocidad,
+  inicio, acrobacias y explosiones con tonos propios. El sonido se habilita tras
+  un clic; puede silenciarse en escritorio o VR. No requiere archivos de audio.
+- Cada carrera libre sortea independientemente ±8 % del empuje nominal de cada
+  avión. Reiniciar y volver a iniciar genera nuevas condiciones; pausar y reanudar
+  conserva las condiciones. El ganador se calcula por tiempo de llegada.
+  Las auditorías y la validación usan CONFIG nominal, sin audio.
+- VR emulada: selección de cabina azul/amarilla (1/2) y acrobacias Q/W/E,
+  también mediante botones. Iniciar, pausar, reiniciar, mirar y salir.
+- Se mantienen las mediciones reales V03 como antecedentes. Repetir Lighthouse
+  y el INP en V06 antes de entregar; comprobar ambas cabinas y las maniobras.
+  No se afirma que las métricas de V04/V05 correspondan a esta versión.
+
+VERSIÓN 07 · Control por voz
+- Abre con Live Server (Chrome) y pulsa Activar micrófono en el panel de voz
+  o en los controles de VR emulada. Autoriza el micrófono si Chrome lo solicita.
+- Reconocimiento en español de Perú con Web Speech API; puede necesitar un
+  servicio remoto e Internet. No se guarda audio ni transcripciones en archivos.
+- Ejemplos: Iniciar carrera, Avión amarillo, Giro completo, Avión azul balanceo,
+  Vista cabina, Pausar carrera, Continuar carrera, Reiniciar carrera (queda lista),
+  Silenciar, Activar sonido, Desactivar micrófono. En VR: Avión amarillo cabeceo,
+  mirar izquierda, centrar vista, salir de VR. La vista exterior es solo escritorio.
+- El sonido se atenúa durante la escucha sin cambiar la preferencia de sonido.
+  Si el servicio finaliza la escucha, pulsa Activar de nuevo. No se reactiva
+  automáticamente. Al ocultar la página o salir de VR se desactiva.
+- Se detiene el micrófono antes de las auditorías y pruebas técnicas. Los
+  comandos manuales siguen disponibles. No sustituye el criterio de IA/Draco.
+- Antes de entregar: verificar voz en escritorio y VR, repetir Lighthouse e INP
+  en V07 con micrófono desactivado, y conservar las evidencias previas V02/V03.
+- Fuente: https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition
